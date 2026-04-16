@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eventos</title>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+
+  <style>
+    * {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+  </style>
+  <body>
+    <!-- FORMULARIO -->
+    <form action="" id="form-test" autocomplete="off">
+      <!-- SELECT (lista de países) -->
+      <div>
+        <select name="paises" id="paises">
+          <option value="">Seleccione</option>
+          <option value="PE">Perú</option>
+          <option value="MX">México</option>
+          <option value="AR">Argentina</option>
+        </select>
+      </div>
+
+      <!-- INPUT (campo de texto) -->
+      <div>
+        <input type="text" id="mensaje" placeholder="Tu mensaje aquí" />
+      </div>
+
+      <!-- BOTONES -->
+      <div>
+        <button type="button" id="saludar">Diálogos básicos</button>
+        <button type="button" id="personalizado">
+          Diálogos personalizados
+        </button>
+      </div>
+    </form>
+
+    <script>
+      // EVENTO = respuesta automática a una acción del usuario
+
+      // DOMContentLoaded : cuando el HTML ya cargó completamente
+      // Change           : cuando cambia un select, checkbox, radio, etc.
+      // Submit           : cuando se envía un formulario
+      // Keypress         : cuando presionas una tecla
+      // Keyup            : cuando sueltas una tecla
+      // Click            : cuando haces clic con el mouse
+
+      // DOM = Document Object Model (estructura del HTML)
+
+      document.addEventListener("DOMContentLoaded", function () {
+        console.log("DOM listo");
+
+        // CAPTURAR ELEMENTOS DEL HTML
+        const formulario = document.querySelector("#form-test"); // <form>
+        const paises = document.querySelector("#paises"); // <select>
+        const mensaje = document.querySelector("#mensaje"); // <input>
+
+        const btnSaludar = document.querySelector("#saludar"); // botón 1
+        const btnPersonalizado = document.querySelector("#personalizado"); // botón 2
+
+        // EVENTO CLICK - BOTÓN SALUDAR
+        btnSaludar.addEventListener("click", function () {
+          // Cuadros de diálogo básicos de JavaScript
+          alert("Hola que hace");
+
+          // Confirmación (true / false)
+          if (!confirm("¿Estás casado?")) {
+            alert("Mantente así");
+          }
+
+          // Entrada de datos
+          let valor = prompt("¿Cuál es tu nombre?");
+          alert("Hola " + valor);
+        });
+
+        // FUNCIONES SWEETALERT (FUERA de otros eventos)
+        function mostrarMensaje1() {
+          Swal.fire("Hola");
+        }
+
+        function mostrarMensaje2() {
+          Swal.fire({
+            title: "SENATI",
+            text: "¿Estudia ingeniería de software con IA?",
+            icon: "question",
+          });
+        }
+
+        function mostrarMensaje3() {
+          Swal.fire({
+            title: "SENATI",
+            text: "¿Estudia ingeniería de software con IA?",
+            icon: "question",
+            footer: "Sistema de Venta ver 1.1",
+            showCancelButton: true,
+            confirmButtonText: "Aceptar",
+            cancelButtonText: "Cancelar",
+            confirmButtonColor: "#2FC809",
+            cancelButtonColor: "#fd3f44",
+            timer: 5000,
+            timerProgressBar: true,
+          }).then((result) => {
+            if (result.isConfirmed) {
+              Swal.fire({
+                title: "Confirmado",
+                text: "Has aceptado",
+                icon: "success",
+              });
+            } else if (result.dismiss === Swal.DismissReason.cancel) {
+              Swal.fire({
+                title: "Cancelado",
+                text: "Has cancelado",
+                icon: "error",
+              });
+            }
+          });
+        }
+        function mostrarMensaje4() {
+          Swal.fire({
+            title: "SENATI",
+            text: "¿Estudia ingeniería de software con IA?",
+            icon: "question",
+            footer: "Sistema de Venta ver 1.1",
+            showCancelButton: true,
+            confirmButtonText: "Aceptar",
+            cancelButtonText: "Cancelar",
+            confirmButtonColor: "#2FC809",
+            cancelButtonColor: "#fd3f44",
+            timer: 5000,
+            timerProgressBar: true,
+          }).then((result) => {
+            if (result.isConfirmed) {
+              mostrarMensaje5("Confirmaste la operación");
+            }
+          });
+        }
+
+        function mostrarMensaje5(texto = "") {
+          Swal.fire({
+            text: texto,
+            showConfirmButton: false,
+            timer: 3000,
+            position: "top-end",
+            toast: true,
+            timerProgressBar: true
+          });
+        }
+        // EVENTO CLICK - BOTÓN PERSONALIZADO
+        btnPersonalizado.addEventListener("click", mostrarMensaje4);
+
+        // EVENTO SUBMIT - FORMULARIO
+        formulario.addEventListener("submit", function (e) {
+          e.preventDefault(); // Evita que la página se recargue
+          console.log("Formulario bloqueado");
+        });
+
+        // EVENTO CHANGE - SELECT
+        paises.addEventListener("change", function () {
+          console.log("Cambiaste de país:", paises.value);
+        });
+
+        // EVENTO KEYPRESS - INPUT
+        mensaje.addEventListener("keypress", function (e) {
+          console.log("Tecla presionada:", e.key);
+        });
+
+        // EVENTO KEYUP - INPUT
+        mensaje.addEventListener("keyup", function () {
+          console.log("Soltaste la tecla");
+        });
+      });
+    </script>
+  </body>
+</html>

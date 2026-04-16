@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <!-- Botón necesario para detener el intervalo -->
+    <button id="stop">Stop</button>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const url = new URL(
+          "https://amigos.com/buscador?apellidos=fajardo&nombres=Miguel",
+        );
+        const apellidos = url.searchParams.get("apellidos");
+        const nombres = url.searchParams.get("nombres");
+        const btnStop = document.getElementById("stop");
+
+        function mostrarTarea1() {
+          console.log("Tarea 1");
+        }
+        function mostrarTarea2() {
+          console.log("Tarea 2");
+        }
+        function mostrarTarea3() {
+          console.log("Tarea 3");
+        }
+
+        console.log("Accion 1");
+
+        /* SetTimeout= espera el tiempo establecido y ejecuta la función UNA SOLA VEZ */
+
+        function tarea() {
+          console.log("Accion 2");
+        }
+
+        // ✔ corregido: action no existe → tarea
+        setTimeout(tarea, 5000);
+
+        setTimeout(function () {
+          console.log("Accioón 3");
+        }, 3000);
+
+        //SetInterval= Ejecuta la instrucción cuando el temporizador llegue a su limite
+        //¡¡CUIDADOO!!
+        const idTemp = setInterval(() => {
+          console.log("Aquí estoy, cada 3 segundos...");
+        }, 3000);
+
+        //Ejecutar esta rutina desde un botón id= "Stop"
+        btnStop.addEventListener("click", function () {
+          clearInterval(idTemp);
+          console.log("Intervalo detenido");
+        });
+
+        mostrarTarea1();
+        mostrarTarea2();
+        mostrarTarea3();
+      });
+    </script>
+  </body>
+</html>

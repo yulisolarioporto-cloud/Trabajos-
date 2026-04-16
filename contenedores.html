@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    /* Variables= el valor puede ser actualizado */
+let nombres= "Yuliana"
+let apellidos = ""
+
+/* Constantes= el valor no puede cambiar, asignación inmediata */
+
+const CARRERA = "Ingenieria de software con IA"
+nombres= "Yuliana"
+apellidos= "Solari"
+
+/* Arreglos- consola navegador pulsar F12 */
+let lenguajes = ["PHP","JAVA","JS","Python"]
+let paises = ["Perú","Chile","Argentina","Venezuela"]
+
+/* Arreglos multidimensionales>MATRICES */
+/* MATRICES > TENSORES */
+let aplicaciones=[
+["Photoshop","Illustrator","Premier"],
+["Excel", "PowerBI", "FlexSim","SAP"],
+["VSCode", "SQL Server", "Android Studio"]
+]
+
+let videojuegos=[
+["Mortal Kombat","Pelea"],
+["CTR","Carreras"],
+["GTA","Acción"],
+]
+
+//JS  : Objetos
+//PHP : Arreglos Asociados 
+//Pyhton : Diciionario 
+//Java: Listas
+
+const perfil = {
+  apellidos: "Solari Oporto",
+  nombres: "Yuliana Milagros",
+  contacto : {
+    direccion : "Sunampe S/n",
+    emails:["yuliana.solari@gmail.com"],
+    telefono: ["900 000 000"],
+
+  },
+  habilidades: ["Base de datos", "web", "móvil"]
+}
+
+/* ALT GR + } */
+let json = `
+{
+"marca": "HP",
+"modelo": "Victus",
+"Procesador": "AMD Ryzen 7",
+"video": ["AMD GPU","nVidia 4070"],
+"storage": [1000,500]
+}
+`
+
+//Objetos nativos LP>JSON(CADENA,TEXTO)
+console.log(perfil) //Muestra objeto JS
+console.log(JSON.stringify(perfil)) //Objeto>JSON
+
+console.log(json) //Muestra objeto JS
+console.log(JSON.stringify(json)) //Objeto>JSON
+//console.log(lenguajes)
+//console.log(paises)
+////console.log(aplicaciones)
+//console.log(videojuegos)
+  </script>
+</body>
+</html>

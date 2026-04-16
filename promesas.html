@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <div>
+      <h1 id="titulo"></h1>
+      <img id="imagen" src="" alt="">
+    </div>
+
+    <form>
+      <button id="obtener" type="button">Obtener datos</button>
+    </form>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const btnObtener = document.querySelector("#obtener");
+        const titulo = document.querySelector("#titulo");
+        const imagen = document.querySelector("#imagen");
+
+        function obtenerDatosBasico() {
+          fetch("https://dragonball-api.com/api/characters/2")
+            .then((response) => {
+              if (!response.ok) {
+                throw new Error("Error en la respuesta");
+              }
+              return response.json();
+            })
+            .then((data) => {
+              console.log(data);
+
+              if (data.transformations && data.transformations.length > 0) {
+                titulo.textContent = data.transformations[0].name;
+                imagen.setAttribute("src", data.transformations[0].image);
+              }
+            })
+            .catch((err) => {
+              console.error("Error:", err);
+            });
+        }
+
+        btnObtener.addEventListener("click", obtenerDatosBasico);
+      });
+    </script>
+  </body>
+</html>

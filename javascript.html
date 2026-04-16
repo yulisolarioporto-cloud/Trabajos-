@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- submit= envío, reser = reiniciar -->
+    <!-- button = será necesario JS  -->
+    <button type="button" id="boton1" onclick="saludarBasico()">Botón 1</button>
+    <!-- Referenciarlo -->
+    <button type="button" id="boton2">Botón 2</button>
+    <!-- HTM    = ESTRUCTURA -->
+    <!-- CSS    = APARIENCIA -->
+    <!-- JS     = FUNCIONALIDAD -->
+    <script>
+      console.time("test1");
+      console.timeLog("test1"); /* Console.log()  */
+      let nombre = "Yuliana";
+      let apellidos = "Solari Oporto";
+      console.clear;
+      console.log("JS ready");
+      console.error("que hiciste");
+      console.warn("Ten cuidado");
+      console.info("nombre, apellidos");
+
+      console.timeEnd("test1");
+
+      /* ¿Qué es un evento? = Respuesta (automáticos) */
+      /* ¿Qué es un método? = Acción (Manual - controlada) */
+      /* Document = página <html></html> */
+      /* Listener = Escuchador? */
+      function saludarBasico() {
+        alert("Hola amigos");
+      }
+      function TodoListo() {
+        console.log("Estoy seguro que el DOM está listo");
+      }
+
+      document.addEventListener("DOMContentLoaded", function(){
+        const boton2= document.querySelector('#boton2')
+
+        //Ya referenciado, agregamos evento clic al botón 
+        boton2.addEventListener("Click", saludarBasico)
+        console.log("Estoy seguro que el DOM está listo")
+        })
+
+    </script>
+  </body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fundamentos</title>
+
+    <style>
+      p {
+        position: relative; /* pos */
+        position: static; /* pos:s */
+        position: fixed; /* pos:f */
+      }
+
+      h1 {
+        display: block; /* d */
+        display: none; /* d:n */
+        display: inline; /* d:i */
+        display: flex; /* d:f */
+      }
+
+      h2 {
+        color: #12cca4; /* C: */
+      }
+
+      /* Arriba= top, Arriba= bottom, izquierda= left, derecha=right */
+      h3 {
+        margin: 0px; /* m */
+        margin-top: 0; /* mt */
+        margin-left: 0; /* ml */
+        margin-right: 0; /* mr */
+
+        padding: 0; /* p */
+        padding-top: 0; /* pt */
+        padding-bottom: 0; /* pb */
+      }
+
+      div {
+        width: 0; /* w */
+        height: 0; /* h */
+        max-width: 0; /* maw */
+        max-height: 0; /* mah */
+        min-width: 0; /* miw */
+        min-height: 0; /* mih */
+      }
+
+      li {
+        border: 1px solid #000; /* bd */
+        border: none; /* bd:m */
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- EMMET -->
+    <!-- ALT + MAYUSC +A = Agregar comentario  -->
+    <!-- ALT + MAYUS + ARRIBA/ABAJO = CLONAR LÍNEA -->
+
+    <!-- Crear un N número de etiquetas= etiqueta*ñ-- div*3 -->
+    <div></div>
+    <div></div>
+    <div></div>
+
+    <!-- Crear una etiqueta asignando un ID: table#alumnos -->
+    <table id="alumnos"></table>
+
+    <!-- Crear etiqueta con una o más clases CSS: buttion.btn -->
+    <button class="btn"></button>
+
+    <!-- Varias Clases: button.btn.btn-danger.btn-sm  -->
+    <button class="btn btn-danger btn-sm"></button>
+
+    <!-- Combinar Id+ Clases : a#notifica.btn -->
+    <a href="" id="notifica" class="btn"></a>
+
+    <!-- Agregar texto entre etiquetas: <button>Imprimir>/button> -->
+    <!-- button{Imprimir} -->
+    <button>imprimir</button>
+
+    <!-- Atajos anidados -->
+    <!-- Crear un menú utilizando listas e hipervínculos -->
+    <!-- ul>(li>a{Opción})*5 -->
+    <ul>
+      <li><a href="">Opción</a></li>
+      <li><a href="">Opción</a></li>
+      <li><a href="">Opción</a></li>
+      <li><a href="">Opción</a></li>
+      <li><a href="">Opción</a></li>
+    </ul>
+
+    <!--ul.vavbar-main>(li>a[href = '#']{Opción $})*5 -->
+    <ul class="vavbar-main">
+      <li><a href="#">Opción 1</a></li>
+      <li><a href="#">Opción 2</a></li>
+      <li><a href="#">Opción 3</a></li>
+      <li><a href="#">Opción 4</a></li>
+      <li><a href="#">Opción 5</a></li>
+    </ul>
+
+    <!--  $=lista sucesiva -->
+    <!-- div{Capa $ @-3} *7 -->
+    <div>Capa9</div>
+    <div>Capa8</div>
+    <div>Capa7</div>
+    <div>Capa6</div>
+    <div>Capa5</div>
+    <div>Capa4</div>
+    <div>Capa3</div>
+
+    <!-- div{Capa $@-1}*5 -->
+    <div>Capa 5</div>
+    <div>Capa 4</div>
+    <div>Capa 3</div>
+    <div>Capa 2</div>
+    <div>Capa 1</div>
+
+    <!-- Texto de prueba -->
+    <p>
+      Lorem ipsum dolor sit amet consectetur, adipisicing elit. Architecto
+      assumenda nulla molestias laboriosam quam ipsam beatae, qui autem,
+      corrupti, at ad? Dolores culpa enim quam, sequi sed reprehenderit laborum
+      placeat.
+    </p>
+  </body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      * {
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+
+      .table td , 
+      .table th{
+        border: 0.5px solid gray;
+        padding: 8px;
+
+      .table th{
+        background-color: #1980b9;
+
+      }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="mensaje"></div>
+    <hr />
+
+    <table id="tabla-productos" class="table">
+      <thead>
+        <tr>
+          <td>#</td>
+          <td>Producto</td>
+          <td>Marca</td>
+          <td>Precio</td>
+          <td>Stock</td>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Datos serán asignados dinámicamente -->
+      </tbody>
+    </table>
+
+    <script>
+      const mensaje = document.querySelector("#mensaje");
+      const tabla = document.querySelector("#tabla-productos tbody");
+
+      let nombre = "Yuliana";
+      let carrera = "Ingeniería de software";
+
+      const lista = [
+        { producto: "Teclado", marca: "Genius", precio: 50, stock: 1 },
+        { producto: "Mouse", marca: "Logitech", precio: 40, stock: 10 },
+        { producto: "Monitor led", marca: "Samsung", precio: 450, stock: 3 },
+        { producto: "Fuente de poder", marca: "Corsair", precio: 180, stock: 1 },
+        { producto: "Tarjeta Video 4080", marca: "nVidia", precio: 1800, stock: 2 },
+        { producto: "Placa Madre", marca: "Gigabyte", precio: 750, stock: 0 },
+        { producto: "Microprocesador AMD Ryzen 9", marca: "AMD", precio: 1800, stock: 1 }
+      ];
+
+      console.log(lista);
+
+      function mostrarMensaje() {
+        mensaje.innerHTML =
+          "Hola, mi nombre es " + nombre + " y estudio " + carrera;
+      }
+
+      function renderTabla() {
+        let numeroFila = 1;
+
+        lista.forEach((element) => {
+          tabla.innerHTML += `
+            <tr>
+              <td>${numeroFila}</td>
+              <td>${element.producto}</td>
+              <td>${element.marca}</td>
+              <td>${element.precio}</td>
+              <td>${element.stock}</td>
+            </tr>
+          `;
+          numeroFila++;
+        });
+      }
+
+      mostrarMensaje();
+      renderTabla();
+    </script>
+  </body>
+</html>
