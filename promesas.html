@@ -12,13 +12,23 @@
       <img id="imagen" src="" alt="">
     </div>
 
-    <form>
+    <div>
+<label for="transformaciones">Transformaciones:</label>
+      <select name="transformaciones" id="transformaciones">
+        <option value="id">Seleccione</option>
+      </select>
+    </div>
+      
       <button id="obtener" type="button">Obtener datos</button>
+      <button id="recuperar" type="button">Recuperar datos</button>
     </form>
 
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         const btnObtener = document.querySelector("#obtener");
+        const btnRecuperar = document.querySelector("#recuperar");
+        const listaTranformaciones = document.querySelector("#transformaciones");
+        let = false //Bandera
         const titulo = document.querySelector("#titulo");
         const imagen = document.querySelector("#imagen");
 
@@ -43,7 +53,43 @@
             });
         }
 
+
+        async function obtenerDatosMedio(){
+          //Si la lista esta cargada no hacemos nada 
+          if (listaCargada) {return;}
+          const response = await fetch( 'https://dragonball-api.com/api/characters/2', {method: 'get' })
+       //Es posible que no existe el personaje 
+       if (response.status !== 200) { return;}
+       
+       
+        const data = await response.json()
+        //Encontamos al personaje pero no hya datos
+        if (!data) {return; }
+        //Evaluamos transformaciones (nuevo criterio)
+        if(!data.transformations || data.transformations.length === 0){return;}
+
+        // 🔧 limpiar select antes de llenar
+        listaTranformaciones.innerHTML = '<option value="id">Seleccione</option>';
+
+        //Lista de transformaciones 
+        const lista = data.transformations
+
+        lista.forEach(element => {
+          const tagOption = document.createElement('option')
+          tagOption.innerHTML= element.name
+          tagOption.value = element.id 
+          listaTranformaciones.appendChild(tagOption)
+        });
+
+        //Lista de transformaciones 
+        console.log(data.transformations)
+        }
+
+        // 🔧 hacer que el botón recuperar funcione
+        btnRecuperar.addEventListener("click", obtenerDatosMedio);
+
         btnObtener.addEventListener("click", obtenerDatosBasico);
+        btnObtener.addEventListener("click", obtenerDatosMedio);
       });
     </script>
   </body>
